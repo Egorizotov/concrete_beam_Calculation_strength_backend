@@ -1,6 +1,5 @@
 from pydantic_settings import BaseSettings
 
-
 class Settings(BaseSettings):
     DB_HOST: str
     DB_PORT: int
@@ -15,6 +14,9 @@ class Settings(BaseSettings):
     MINIO_USE_SSL: bool = False
     MINIO_PUBLIC_URL: str
 
+    REDIS_HOST: str
+    REDIS_PORT: int
+
     @property
     def DATABASE_URL(self) -> str:
         return (
@@ -24,6 +26,5 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
-
 
 settings = Settings()

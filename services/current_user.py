@@ -2,7 +2,6 @@ from models.user import User
 
 
 class _CurrentUser:
-    """Singleton — фиксированный текущий пользователь (заглушка до Лаб.4)."""
 
     def __init__(self) -> None:
         self._user_id: int = 1  # 👈 константа

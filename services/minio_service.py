@@ -1,10 +1,6 @@
 import io
-from datetime import timedelta
-
 from minio import Minio
-
 from core.config import settings
-
 
 class MinioService:
     def __init__(self) -> None:
@@ -15,20 +11,16 @@ class MinioService:
             secure=settings.MINIO_USE_SSL,
         )
         self.bucket = settings.MINIO_BUCKET
-        self._ensure_bucket()
 
     def _ensure_bucket(self) -> None:
         if not self.client.bucket_exists(self.bucket):
             self.client.make_bucket(self.bucket)
 
     def upload(self, file_bytes: bytes, filename: str, content_type: str) -> str:
-        """Загружает файл и возвращает публичный URL."""
+        self._ensure_bucket()
         self.client.put_object(
-            self.bucket,
-            filename,
-            io.BytesIO(file_bytes),
-            length=len(file_bytes),
-            content_type=content_type,
+            self.bucket, filename, io.BytesIO(file_bytes),
+            length=len(file_bytes), content_type=content_type,
         )
         return f"{settings.MINIO_PUBLIC_URL}/{filename}"
 
@@ -37,6 +29,5 @@ class MinioService:
             self.client.remove_object(self.bucket, filename)
         except Exception as e:
             print(f"MinIO remove error: {e}")
-
 
 minio_service = MinioService()
